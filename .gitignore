@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+local_settings.py
+media/
+
+# Static collection
+static/admin/
+staticfiles/
+
+# Environments
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
