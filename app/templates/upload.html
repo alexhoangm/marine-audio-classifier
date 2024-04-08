@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <div class="top-form">
+        <div class="input-holder">
+            <form id="fileform" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input id="file-upload" type="file" name="audio" accept="audio/wav">
+                <button type="submit" style="width: 120px; cursor: pointer; font-size: 15px;">Upload File</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="content">
+        <!-- Initially display a message -->
+        {% if not audio_path and not spectrogram_path %}
+        <div class="message">Please upload an audio file...</div>
+        {% endif %}    
+
+        <div id="waveplot"></div>
+            {% if spectrogram_path %}
+                <img src="{{ waveplot_path }}" style="width: 100%;" alt="Waveplot">
+            {% endif %}
+
+        <div id="audio-player"></div>
+            {% if audio_path %}
+                <audio controls style="width: 100%;">
+                    <source src="{{ audio_path }}" type="audio/wav">
+                </audio>
+                <hr>
+                <!-- Dropdown to select functions -->
+                <label for="functions">Select Views/Features:</label>
+                <select id="functions">
+                    <option vale="--Select a feature--">--Select a feature--</option>
+                    <option value="spectrogram" data-spectrogram-path="{{ spectrogram_path }}">Spectrogram</option>
+                    <option value="logmel_spectrogram" data-logmel-spectrogram-path="{{ logmel_spectrogram_path }}">Log-Mel Spectrogram</option>
+                    <option value="spectral_centroids" data-spectral-centroids-path="{{ spectral_centroids_path }}">Spectral Centroids</option>
+                    <option value="spectral_rolloff" data-spectral-rolloff-path="{{ spectral_rolloff_path }}">Spectral Rolloff</option>
+                    <option value="spectral_bandwidth" data-spectral-bandwidth-path="{{ spectral_bandwidth_path }}">Spectral Bandwidth</option>
+                    <option value="zero_crossing_rate" data-zero-crossing-rate-path="{{ zero_crossing_rate_path }}">Zero-Crossing-Rate</option>
+                    <option value="chroma_frequencies" data-chroma-frequencies-path="{{ chroma_frequencies_path }}">Chroma Frequencies</option>
+                    <option value="mfcc" data-mfcc-path="{{ mfcc_path }}">MFCC</option>    
+                </select>
+                <!-- Button to trigger function execution -->
+                <button onclick="updateImage()">Execute</button>
+
+                <img id="selected-image" src="" style="width: 100%;">
+                <hr>
+                <br>
+                <div id="species-table">
+                    <h1>Species Prediction</h1>
+                    {{ pred_table|safe }}
+                </div>
+            {% endif %}
+    </div>
+</div>
+
+<script>
+    function updateImage() {
+    var select = document.getElementById("functions");
+    var selectedFunction = select.options[select.selectedIndex].value;
+    var imagePath = "";
+
+    switch(selectedFunction) {
+        case "--Select a feature--":
+            break;
+        case "spectrogram":
+            imagePath = select.options[select.selectedIndex].dataset.spectrogramPath;
+            break;
+        case "logmel_spectrogram":
+            imagePath = select.options[select.selectedIndex].dataset.logmelSpectrogramPath;
+            break;
+        case "spectral_centroids":
+            imagePath = select.options[select.selectedIndex].dataset.spectralCentroidsPath;
+            break;
+        case "spectral_rolloff":
+            imagePath = select.options[select.selectedIndex].dataset.spectralRolloffPath;
+            break;
+        case "spectral_bandwidth":
+            imagePath = select.options[select.selectedIndex].dataset.spectralBandwidthPath;
+            break;
+        case "zero_crossing_rate":
+            imagePath = select.options[select.selectedIndex].dataset.zeroCrossingRatePath;
+            break;
+        case "chroma_frequencies":
+            imagePath = select.options[select.selectedIndex].dataset.chromaFrequenciesPath;
+            break;
+        case "mfcc":
+            imagePath = select.options[select.selectedIndex].dataset.mfccPath;
+            break;
+        default:
+            break;
+        }
+
+        var image = document.getElementById("selected-image");
+        if (image) {
+            image.src = imagePath;
+        } else {
+            console.error("Image element not found");
+        }
+    }
+</script>
+
+<style>
+    /* Style the form */
+#fileform {
+    margin-bottom: 20px;
+}
+
+
+.upload-btn {
+    background-color: #1c3aa9;
+    color: #fff;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Style the content */
+#content {
+    margin-top: 20px;
+}
+
+/* Style the message */
+.message {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Style the waveplot image */
+#waveplot {
+    margin-bottom: 20px;  
+}
+
+/* Style the audio controls */
+audio {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Style the dropdown */
+#functions {
+    margin-bottom: 20px;
+    padding: 8px;
+    font-size: 16px;
+}
+
+/* Style the button */
+button {
+    background-color: #1c3aa9;
+    color: #fff;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+/* Style the selected image */
+#selected-image {
+    width: 100%;
+    }
+
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+</style>
+
+{% endblock %}

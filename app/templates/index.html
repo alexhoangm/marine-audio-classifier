@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/static/globals.css" />
+    <link rel="stylesheet" href="/static/styleguide.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="homepage">
+      <div class="div">
+        <div class="frame">
+          <div class="div-wrapper">
+            <a href="{% url 'demo' %}" class="text-wrapper">Demo</a>
+          </div>
+          <div class="frame-2">
+            <a href="{% url 'login' %}" class="text-wrapper">Log in</a>
+          </div>
+        </div>
+        <div class="text-wrapper-2">What is ISES?</div>
+        <div class="text-wrapper-3">How it works?</div>
+        <div class="text-wrapper-4">Analysis of audio recordings</div>
+        <p class="p">
+          Intelligent System for Ecological Soundscape (ISES) is a cutting-edge platform designed for ecologists and researchers to upload ecological recordings and receive detailed analysis. Our advanced algorithms analyze various parameters of fish sounds, including frequency, duration, and intensity, providing valuable insights into aquatic ecosystems.
+
+          
+
+          Whether you're monitoring fish populations, studying underwater habitats, or conducting research on marine life, FishSound provides the tools you need to gain deeper insights into aquatic ecosystems.
+
+        </p>
+        <p class="text-wrapper-5">
+          Ecologists can easily upload their recordings through our user-friendly interface. Once uploaded, our system processes the recordings and generates comprehensive reports, allowing researchers to study fish behavior, species diversity, and environmental conditions.
+        </p>
+        <div class="overlap-group">
+          <div class="content"><div class="text-wrapper-7"></div></div>
+        </div>
+        <div class="IMAGE-wrapper">
+          <div class="text-wrapper-7">Image</div>
+        </div>
+        <div class="button-big">
+          <a href="{% url 'demo' %}" class="add-accounts">View The Demo</a>
+        </div>
+        <div class="text-wrapper-8">
+          <img src="{% static 'logo.png' %}" alt="Logo" style="height: 45px" class="logo">
+          ISES
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

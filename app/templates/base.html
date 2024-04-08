@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/static/globals.css" />
+  <link rel="stylesheet" href="/static/styleguide.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+
+  <style>
+    /* Ensure side navigation is fixed on the left */
+    #sidenav-main {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 240px; /* Adjust as needed */
+        overflow-y: auto; /* Enable vertical scrolling if content exceeds height */
+    }
+
+    /* Adjust main content to the right of the side navigation */
+    #panel {
+        margin-left: 240px; /* Ensure main content is positioned to the right of the side navigation */
+        padding: 15px; /* Add padding to create space between side navigation and content */
+    }
+  </style>
+
+</head>
+
+<body class="">
+
+  {% include "sidenav.html" %}
+
+  <div class="main-content" id="panel">
+
+    {% block content %}{% endblock content %}
+
+  </div>
+
+</body>
+
+</html>

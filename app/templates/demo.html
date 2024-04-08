@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/static/globals.css" />
+        <link rel="stylesheet" href="/static/styleguide.css" />
+        <link rel="stylesheet" href="/static/styles.css" />
+        <title>Demo</title>
+        
+    </head>
+
+    <body>
+        <div class="demo">
+            <div class="header">
+                <img class="icon" src="{% static 'logo.png' %}">
+                <a class="title" href="{% url 'index' %}">ISES</a>
+            </div>
+
+            <div class="top-form">
+                <div class="input-holder">
+                    
+                    <form id="fileform" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input id="file-upload" type="file" name="audio" accept="audio/wav">
+                        <button type="submit" style="width: 100px; height: 30px; left: 30px; cursor: pointer; font-size: 15px;">Upload File</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="content">
+                <!-- Initially display a message -->
+                {% if not audio_path and not spectrogram_path %}
+                <div class="message">Please upload an audio file...</div>
+                {% endif %}    
+
+                <div id="waveplot"></div>
+                    {% if waveplot_path %}
+                        <img src="{{ waveplot_path }}" style="width: 100%;" alt="Waveplot">
+                    {% endif %}
+
+                <div id="audio-player"></div>
+                    {% if audio_path %}
+                        <audio controls style="width: 100%;">
+                            <source src="{{ audio_path }}" type="audio/wav">
+                        </audio>
+                    {% endif %}
+
+            </div>
+        </div>
+    </body>
+</html>
+

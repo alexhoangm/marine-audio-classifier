@@ -1,0 +1,113 @@
+{% load static %}
+<nav class="sidenav navbar navbar-vertical fixed-left navbar-expand-xs navbar-light bg-white" id="sidenav-main">
+  <div class="scrollbar-inner">
+    <!-- Sidenav Header -->
+    <div class="sidenav-header align-items-center "style="margin-bottom: 20px;">
+      <a class="navbar-brand" href="#">
+        <img src="{% static 'logo.png' %}" class="navbar-img" style="width: 40px; height: 40px;" alt="Site logo">
+      </a>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="navbar-inner">
+      <div class="collapse navbar-collapse" id="sidenav-collapse-main">
+        <ul class="navbar-nav">
+          <!-- Dashboard -->
+          <li class="nav-item">
+            <a class="nav-link {% if active_tab == 'dashboard' %} active {% endif %}" href="{% url 'dashboard' %}">
+              <i class="ni ni-tv-2 text-primary"></i>
+              <span class="nav-link-text">Dashboard</span>
+            </a>
+          </li>
+          <br>
+          <!-- Upload Recording -->
+          <li class="nav-item">
+            <a class="nav-link {% if active_tab == 'upload' %} active {% endif %}" href="{% url 'upload' %}">
+              <i class="ni ni-cloud-upload-96 text-orange"></i>
+              <span class="nav-link-text">Upload Recording</span>
+            </a>
+          </li>
+          <br>
+          <!-- History -->
+          <li class="nav-item">
+            <a class="nav-link {% if active_tab == 'history' %} active {% endif %}" href="{% url 'history' %}">
+              <i class="ni ni-single-copy-04 text-yellow"></i>
+              <span class="nav-link-text">History</span>
+            </a>
+          </li>
+          <br>
+          <!-- Profile -->
+          <li class="nav-item">
+            <a class="nav-link {% if active_tab == 'profile' %} active {% endif %}" href="{% url 'labelstudio' %}">
+              <i class="ni ni-single-02 text-default"></i>
+              <span class="nav-link-text">Label Studio</span>
+            </a>
+          </li>
+          <br>
+          <!-- Logout -->
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout' %}">
+              <i class="ni ni-user-run text-red"></i>
+              <span class="nav-link-text">Logout</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Resources Section -->
+        <hr class="my-3">
+        <h6 class="navbar-heading p-0 text-muted">Resources</h6>
+        <ul class="navbar-nav mb-md-3">
+          <br>
+          <li class="nav-item">
+            <a class="nav-link" target="_blank" href="#!">
+              <i class="ni ni-archive-2"></i>
+              <span class="nav-link-text">Other</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Custom CSS Styles */
+  .navbar-brand img {
+    max-width: 40px;
+    height: auto;
+  }
+
+  .navbar-nav .nav-link {
+    color: #525f7f;
+    font-size: 14px;
+    padding: 7px 20px; /* Adjusted padding */
+    transition: background-color 0.2s;
+  }
+
+  .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+    background-color: #f8f9fe;
+    color: #1c3aa9;
+    border-left: 4px solid #1c3aa9;
+  }
+
+  .navbar-nav .nav-link i {
+    width: 20px;
+    text-align: center;
+  }
+
+  .navbar-nav .nav-link span {
+    margin-left: 15px;
+  }
+
+  .navbar-heading {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  #sidenav-main {
+    border-right: 1px solid #e9ecef; /* Add vertical border */
+  }
+</style>

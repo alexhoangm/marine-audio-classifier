@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid mt--6">
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <div class="card-header bg-transparent">
+          <h2 class="mb-0">Welcome, {{ user.username }} to the Dashboard!</h2>
+        </div>
+        <br>
+        <div class="card-body">
+            <p>Here are some instructions to use the app:</p>
+            <br>
+            <ul>
+              <li>Step 1: Upload your recording by clicking on "Upload Recording" in the side navigation.</li>
+              <br>
+              <li>Step 2: Explore the map and statistics by clicking on "Map & Statistics" in the side navigation.</li>
+              <br>
+              <li>Step 3: View your history by clicking on "History" in the side navigation.</li>
+              <br>
+              <li>Step 4: Update your profile by clicking on "Profile" in the side navigation.</li>
+              <br>
+              <li>Step 5: Logout from the app by clicking on "Logout" in the side navigation.</li>
+            </ul>       
+         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style></style>
+{% endblock %}
